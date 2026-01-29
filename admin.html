@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Admin</title>
+    <link rel="icon" href="./onlineshopping.png">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://kit.fontawesome.com/fb6f88669f.js" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+        function preventBack() { window.history.forward(); }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () { null };
+    </script>
+    <style>
+        .container{
+  max-width: 1170px;
+  margin:auto;
+  height: 250px;
+  position: relative;
+}
+.row{
+  position: absolute;
+  display: flex;
+  width: 100%;
+  /* flex-wrap: wrap; */
+  /* justify-content: space-around; */
+
+}
+ul{
+  list-style: none;
+}
+.footer{
+  position: relative;
+  top: 5px;
+  background-color: #24262b;
+    /* padding: 70px 0; */
+}
+.footer-col{
+   width: 25%;
+   padding: 0 15px;
+}
+.footer-col h4{
+  font-size: 18px;
+  color: #ffffff;
+  text-transform: capitalize;
+  margin-top: 15px;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+.footer-col h4::before{
+  content: '';
+  position: absolute;
+  left:0;
+  bottom: -10px;
+  background-color: #e91e63;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+.footer-col ul li:not(:last-child){
+  margin-bottom: 10px;
+}
+.footer-col ul li a{
+  font-size: 16px;
+  text-transform: capitalize;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 300;
+  color: #bbbbbb;
+  display: block;
+  transition: all 0.3s ease;
+}
+.footer-col ul li a:hover{
+  color: #ffffff;
+  padding-left: 8px;
+}
+.footer-col .social-links a{
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-color: rgba(255,255,255,0.2);
+  margin:0 10px 10px 0;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  transition: all 0.5s ease;
+}
+.footer-col .social-links a:hover{
+  color: #24262b;
+  background-color: #ffffff;
+}
+
+/*responsive*/
+@media(max-width: 767px){
+  .footer-col{
+    width: 50%;
+    margin-bottom: 30px;
+}
+}
+@media(max-width: 574px){
+  .footer-col{
+    width: 100%;
+}
+}
+.social-links img{
+  height: 100px;
+  width: 100px;
+}
+
+    </style>
+</head> 
+<body >
+    <div class="adminContainer">
+        <div class="profile">
+           <div class="leftSide">
+           
+            <a href=""><img src="https://th.bing.com/th?id=OIP.HEtj1U1y9BIRD11eRb2HvwHaHa&w=250&h=250&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2" alt=""></a>
+          
+            <p class="welcome">Allison’s Fashion </p>
+           </div>
+           <div class="rightSide">
+            
+            <img id="hoverprofile" onclick="displayadminPro()"   src="https://thumbs.dreamstime.com/z/user-profile-icon-colorful-paint-abstract-background-brush-strokes-illustration-design-creative-bright-red-color-texture-fluid-162448273.jpg" alt="">
+            <!-- <p> Admin</p>
+            <div class="adminprofile hidden" >
+            <span>Name: Admin</span> <br>
+            <span>PhoneNumber: 7022588769</span> <br>
+            <span>email: admin@gmail.com</span>
+            </div> -->
+            </div>
+            
+        </div>
+        <div  id="end-admin" class="end-admin hidden">
+            <hr>
+            <p>Welcome Admin </p>
+            
+        
+            <p>Name : Admin</p>
+            <p>Phone Number: 7022588769</p>
+            <p>email: admin@gmail.com</p>
+            <hr>
+            <a href="./index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+       </div>
+        <hr>
+        <br> 
+        <div class="itemContainer">
+            <div class="addedItems" id="addedItems">
+                <!-- <div id="item" class="item">
+                    <img id="productImg" src="" alt="">
+                   <div class="hiddenNames">
+                    <p id='displayName'>hii</p>
+                    <p >Quantity :<span id="displayQuantity" ></span></p>
+                   </div>
+                    <button>delete</button> <button onclick="addItems()">edit</button> -->
+                </div>
+
+            </div>
+            <div onclick="addItems()" class="addItem">
+                <i class="fa-solid fa-plus"></i>  Add Products
+            </div>
+            <div class="addProduct hidden">
+                <h4>Add Products here</h4>
+                <i id="close" onclick="closeAddProduct()" class="fa-solid fa-xmark"></i>
+                <form >
+                    <!-- <input type="text" id="productId" placeholder="Product ID"> -->
+                    <input type="text" id="productName" placeholder="Product Name">
+                    <input type="file" id="productImg"  placeholder="image"> 
+                    <p onclick="uploadImg()">Upload image</p> <br>
+                    <input type="number" id="productQty" value="1" min="1" placeholder="Number of items">
+                    <input type="text" id="category" placeholder="category">
+                    <input type="tel" id="productPrice" placeholder="enter the price"> <br>
+                    <button id="submitBtn"  onclick="submitFunction()">submit</button>
+                    <button id="updatedValue" onclick="submitUpdatedValue()" style="display: none;">update</button>
+                     <input type="reset">
+                    <img src="" id="myimg" alt="" style="display: none;" >
+                </form>
+                
+            </div>
+            <!-- <div class="updateProduct hidden">
+                <h4>update Products here</h4>
+                <i id="close" onclick="closeAddProduct()" class="fa-solid fa-xmark"></i>
+                <form >
+                    <input type="text" id="productId" placeholder="Product ID">
+                    <input type="text" id="productName" placeholder="Product Name">
+                    <input type="file" id="productImg"  placeholder="image"> 
+                    <p onclick="uploadImg()">Upload image</p> <br>
+                    <input type="number" id="productQty" value="1" placeholder="Number of items">
+                    <input type="text" id="category" placeholder="category">
+                    <input type="tel" id="productPrice" placeholder="enter the price"> <br>
+                    <button id="updateBtn">update</button> <input type="reset">
+                </form>
+                <img src="" id="myimg" alt="">
+            </div> -->
+        <!-- </div> -->
+        
+      
+    </div>
+
+    <!-- footer section  -->
+
+    <footer class="footer">
+        <div class="container">
+         <div class="row">
+           <div class="footer-col">
+             <h4>company</h4>
+             <ul>
+               <li><a href="#">about us</a></li>
+               <li><a href="#">our services</a></li>
+               <li><a href="#">privacy policy</a></li>
+               <li><a href="#">affiliate program</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>get help</h4>
+             <ul>
+               <li><a href="#">FAQ</a></li>
+               <li><a href="#">shipping</a></li>
+               <li><a href="#">returns</a></li>
+               <li><a href="#">order status</a></li>
+               <li><a href="#">payment options</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>online shop</h4>
+             <ul>
+               <li><a href="#">watch</a></li>
+               <li><a href="#">bag</a></li>
+               <li><a href="#">shoes</a></li>
+               <li><a href="#">dress</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>follow us</h4>
+             <div class="social-links">
+               <a href="#"><i class="fab fa-facebook-f"></i></a>
+               <a href="#"><i class="fab fa-twitter"></i></a>
+               <a href="#"><i class="fab fa-instagram"></i></a>
+               <a href="#"><i class="fab fa-linkedin-in"></i></a>
+             </div>
+           </div>
+           <div class="footer-col">
+            <h4>Achievements</h4>
+            <div class="social-links">
+            <img src="https://w7.pngwing.com/pngs/863/571/png-transparent-stevie-awards-business-silver-medal-nu-skin-enterprises-trophy-honor-label-medal-logo.png" alt="">
+            </div>
+          </div>
+         </div>
+        </div>
+     </footer>
+    
+    <script src="./script.js"></script>
+</body>
+</html>

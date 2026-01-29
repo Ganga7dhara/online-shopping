@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Online Shopping</title>
+    <link rel="icon" href="./onlineshopping.png">
+    <script src="https://kit.fontawesome.com/fb6f88669f.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://kit.fontawesome.com/fb6f88669f.js" crossorigin="anonymous"></script>
+    <style>
+        .container{
+    max-width: 1170px;
+    margin:auto;
+    height: 250px;
+    position: relative;
+  }
+  .row{
+    position: absolute;
+    display: flex;
+    width: 100%;
+    /* flex-wrap: wrap; */
+    /* justify-content: space-around; */
+  }
+  ul{
+    list-style: none;
+  }
+  .footer{
+    position: relative;
+    /* top: 600px; */
+    background-color: #24262b;
+      /* padding: 70px 0; */
+  }
+  .footer-col{
+     width: 25%;
+     padding: 0 15px;
+  }
+  .footer-col h4{
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-top: 15px;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+  }
+  .footer-col h4::before{
+    content: '';
+    position: absolute;
+    left:0;
+    bottom: -10px;
+    background-color: #e91e63;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+  }
+  .footer-col ul li:not(:last-child){
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a{
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 300;
+    color: #bbbbbb;
+    display: block;
+    transition: all 0.3s ease;
+  }
+  .footer-col ul li a:hover{
+    color: #ffffff;
+    padding-left: 8px;
+  }
+  .footer-col .social-links a{
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255,255,255,0.2);
+    margin:0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: all 0.5s ease;
+  }
+  .footer-col .social-links a:hover{
+    color: #24262b;
+    background-color: #ffffff;
+  }
+  
+  /*responsive*/
+  @media(max-width: 767px){
+    .footer-col{
+      width: 50%;
+      margin-bottom: 30px;
+  }
+  }
+  @media(max-width: 574px){
+    .footer-col{
+      width: 100%;
+  }
+  }
+  .social-links img{
+    height: 80px;
+    width: 80px;
+    margin: 4px;
+  }
+  
+      </style>
+</head>
+<body>
+    <div class="userNavbar">
+        <a  href=""><img class="tittle-img" src="./logo.jpg" alt=""></a>
+        <!-- <a id="homeBtn" href=""><i class="fa-solid fa-house"></i></a> -->
+        <!-- <div>Logo made by <a href="https://www.designevo.com/" title="Free Online Logo Maker">DesignEvo free logo creator</a></div> -->
+        <div class="categories">
+           
+            <button onclick="filterMen()">Men</button>
+            <button onclick="filterWomen()">Women</button>
+        </div>
+        <p class="welcome">Allison’s Fashion </p>
+
+        <input id="searchItems" type="search" placeholder="Search here" >
+       <!-- image slider frame -->
+
+       
+
+
+        <div class="cart">
+            <i onclick="openCart()" class="fa-solid fa-cart-arrow-down"> </i> <small class="cartNo hidden" ></small>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <div class="profile-user">
+            <!-- <i   class="fa-regular fa-user"></i>  -->
+            <!-- onmouseleave="displayProfile1()" -->
+            <img id="hoverprofile" onclick="displayProfile()" src="https://thumbs.dreamstime.com/z/user-profile-icon-colorful-paint-abstract-background-brush-strokes-illustration-design-creative-bright-red-color-texture-fluid-162448273.jpg" alt="">
+            <div id="profileHider" class="profilehider hidden">
+            </div>
+        </div>
+        </div>
+        
+    </div>
+   
+    
+    <!-- sliding images -->
+
+    <div class="slider-frame">
+        <div class="slide-images">
+                <div class="img-container">
+                    <img src="./jw6lwpuo.png">
+                </div>
+                <div class="img-container">
+                    <img src="./njpqfyhj.png">
+                </div>
+                <div class="img-container">
+                    <img src="paomwgwf.png">
+                </div>
+                <div class="img-container">
+                    <img src="./9pb4iln6.png">
+                </div>
+        </div>
+    </div>
+
+    <div  id="userProductContainer" style="margin: 25px;">
+
+    </div>
+
+    <!-- footer section  -->
+
+    <footer class="footer">
+        <div class="container">
+         <div class="row">
+           <div class="footer-col">
+             <h4>company</h4>
+             <ul>
+               <li><a href="#">about us</a></li>
+               <li><a href="#">our services</a></li>
+               <li><a href="#">privacy policy</a></li>
+               <li><a href="#">affiliate program</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>get help</h4>
+             <ul>
+               <li><a href="#">FAQ</a></li>
+               <li><a href="#">shipping</a></li>
+               <li><a href="#">returns</a></li>
+               <li><a href="#">order status</a></li>
+               <li><a href="#">payment options</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>online shop</h4>
+             <ul>
+               <li><a href="#">watch</a></li>
+               <li><a href="#">bag</a></li>
+               <li><a href="#">shoes</a></li>
+               <li><a href="#">dress</a></li>
+             </ul>
+           </div>
+           <div class="footer-col">
+             <h4>follow us</h4>
+             <div class="social-links">
+               <a href="#"><i class="fab fa-facebook-f"></i></a>
+               <a href="#"><i class="fab fa-twitter"></i></a>
+               <a href="#"><i class="fab fa-instagram"></i></a>
+               <a href="#"><i class="fab fa-linkedin-in"></i></a>
+             </div>
+           </div>
+           <div class="footer-col">
+            <h4>Achievements</h4>
+            <div class="social-links">
+            <img src="https://w7.pngwing.com/pngs/863/571/png-transparent-stevie-awards-business-silver-medal-nu-skin-enterprises-trophy-honor-label-medal-logo.png" alt="">
+            <img src="https://th.bing.com/th/id/OIP.LBF4uDULV7OP_Cwb3DX7QgHaHa?w=183&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="">
+            </div>
+          </div>
+         </div>
+        </div>
+     </footer>
+
+    <script>
+        // back to login
+
+        function backToLogIn(){
+            location.href = "./index.html"
+        }
+        // display profile
+    // function displayProfile1(){
+    //     document.querySelector('.profilehider').classList.toggle('hidden');
+    // }
+    function displayProfile(){
+        // alert("hii")
+       document.querySelector('.profilehider').classList.toggle('hidden');
+        signUpArr=JSON.parse(localStorage.getItem("userInfo"))?JSON.parse(localStorage.getItem("userInfo")):[]
+        let getItem = localStorage.getItem('userName'); 
+       var user =  signUpArr.filter((element, ind) =>{
+            return (element.userName == getItem);
+            
+        })
+        console.log(user);
+        let userContainer = document.getElementById('profileHider');
+       user.forEach((element) =>{
+        // console.log(element.PhoneNumber);
+        let html = `
+        <div class = "fetched"> 
+            <p> Name: <span>${element.userName}</span></p>
+         <p>phone Number: <span>${element.PhoneNumber}</span></p>
+          <p>email id: <span>${element.userEmail}</span></p>
+        </div>
+
+        `
+        userContainer.innerHTML = html;
+       })
+       
+
+    }
+function displayUserProducts(){
+var listItems2 = JSON.parse(localStorage.getItem("itemInfo"))?JSON.parse(localStorage.getItem("itemInfo")):[];
+listItems2.forEach((elements, index) =>{
+let userContainer = document.getElementById('userProductContainer'); 
+
+
+    // console.log(listItems2);
+    
+        let html = `
+        <div class="single_product">
+        <img src="${elements.productImg}" alt="">
+        <p>Name: ${elements.productName}</p>
+        <span> quantity : ${elements.productQuantity}</span>
+        <p>Price : ${elements.productPrice}</p>
+    
+        
+        <button onclick = "addToCart(${index})">add to cart </button>
+    </div>
+        `
+        userContainer.innerHTML += html;
+    })
+}
+
+displayUserProducts();
+
+function filterMen(){
+    document.getElementById('userProductContainer').innerHTML = "";
+    function displayUserProducts(){
+
+var listItems2 = JSON.parse(localStorage.getItem("itemInfo"))?JSON.parse(localStorage.getItem("itemInfo")):[];
+ var filterMen = listItems2.filter((elements) =>{
+    return elements.category == "men";
+ })
+filterMen.forEach((elements, index) =>{
+let userContainer = document.getElementById('userProductContainer'); 
+
+
+    // console.log(listItems2);
+    
+    let html = `
+    <div class="single_product">
+        <img src="${elements.productImg}" alt="">
+        <p>Name: ${elements.productName}</p>
+        <span> quantity : ${elements.productQuantity}</span>
+        <p>Price : ${elements.productPrice}</p>
+    
+        
+        <button onclick = "addToCart(${index})">add to cart </button>
+    </div>
+        `
+        userContainer.innerHTML += html;
+    })
+
+}
+displayUserProducts();
+}
+function filterWomen(){
+    // alert('hii');
+    document.getElementById('userProductContainer').innerHTML = "";
+    function displayUserProducts(){
+
+var listItems2 = JSON.parse(localStorage.getItem("itemInfo"))?JSON.parse(localStorage.getItem("itemInfo")):[];
+ var filterMen = listItems2.filter((elements) =>{
+    return elements.category == "women";
+ })
+filterMen.forEach((elements, index) =>{
+let userContainer = document.getElementById('userProductContainer'); 
+
+
+    // console.log(listItems2);
+    
+    let html = `
+    <div class="single_product">
+        <img src="${elements.productImg}" alt="">
+        <p>Name: ${elements.productName}</p>
+        <span> quantity : ${elements.productQuantity}</span>
+        <p>Price : ${elements.productPrice}</p>
+    
+        
+        <button onclick = "addToCart(${index})">add to cart </button>
+    </div>
+        `
+        userContainer.innerHTML += html;
+    })
+    // <span> quantity : ${elements.productQuantity}</span>
+
+}
+displayUserProducts();
+
+}
+document.addEventListener('keydown',(e) =>{
+    if(e.key == 'Enter'){
+        searchProducts();
+    }
+});
+
+function searchProducts(){
+    document.getElementById('userProductContainer').innerHTML = "";
+
+    // let html = `
+    //     <div class="single_product">
+    //     <img src="${elements.productImg}" alt="">
+    //     <p>Name: ${elements.productName}</p>
+    //     <p>Category: ${elements.category}</p>
+
+    //     <p>Price : ${elements.productPrice}</p>
+    //     <button onClick = "addToCart()">add to cart </button>
+    // </div>
+    //     `
+let userContainer = document.getElementById('userProductContainer'); 
+    //    console.log(userContainer);
+    //    let userContainer1 = document.getElementById('searchItems');
+    //    console.log(userContainer1.value);
+    var listItems2 = JSON.parse(localStorage.getItem("itemInfo"))?JSON.parse(localStorage.getItem("itemInfo")):[];
+    let searchValue = document.getElementById('searchItems')
+    console.log(searchValue.value);
+    let filter = searchValue.value.toLowerCase();
+    let container = listItems2.filter(element => {
+        return element.productName == searchValue.value;
+    })
+    container.forEach((elements, index) =>{
+let userContainer = document.getElementById('userProductContainer'); 
+
+
+    // console.log(listItems2);
+    
+    let html = `
+    <div class="single_product">
+        <img src="${elements.productImg}" alt="">
+        <p>Name: ${elements.productName}</p>
+        <span> quantity : ${elements.productQuantity}</span>
+        <p>Price : ${elements.productPrice}</p>
+    
+        
+        <button onclick = "addToCart(${index})">add to cart </button>
+    </div>
+        `
+        userContainer.innerHTML += html;
+    })
+
+
+
+
+
+// displayUserProducts();
+}
+
+
+function addToCart(index){
+    var userName=localStorage.getItem("userName")
+    var productId = localStorage.getItem('productId')
+var  listItems2=JSON.parse(localStorage.getItem("itemInfo"))?JSON.parse(localStorage.getItem("itemInfo")):[]
+cartItemArr = JSON.parse(localStorage.getItem(`${userName}cartItem`))?JSON.parse(localStorage.getItem(`${userName}cartItem`)):[];
+let cartQuantity = document.querySelector('#cartQuantity');
+// console.log(cartQuantity.value);
+    let notification = Number(localStorage.getItem('notification'))
+    // localStorage.removeItem('notification')
+   let cartNo = document.querySelector('.cartNo');
+   cartNo.classList.remove('hidden');
+   cartNo.innerHTML = notification;
+   notification += 1;
+   localStorage.setItem('notification', notification)
+   debugger
+   let checkproductItem = listItems2.filter((value,index1) =>{
+     return index1 == index;
+   })
+    var cartElement = cartItemArr.filter((value, index1) => {
+        return index == index1
+    })
+    var cartElementId = cartElement.forEach(value =>{
+        value.productId;
+    })
+   let addingMultipleCart = function addingMultipleCart(){
+        let equals = cartItemArr.some(value => {    
+            return value.productId == checkproductItem[0].productId;
+        })
+        return equals;
+    }
+   if(cartElement.length == 0){
+    checkproductItem.forEach((element, index) =>{
+        cartItemArr.push(element);
+   })
+   localStorage.setItem(`${userName}cartItem`, JSON.stringify(cartItemArr))
+
+   } else if(addingMultipleCart){
+     alert('item is already in the cart')
+   } else if(!addingMultipleCart){
+    checkproductItem.forEach((element, index) =>{
+        element.productQuantity = cartQuantity.value;
+        element = Object.assign({},element);
+        cartItemArr[index] = element;
+   })
+   localStorage.setItem(`${userName}cartItem`, JSON.stringify(cartItemArr))
+
+   }
+//    let cartItemArr = [];
+   
+   
+//    localStorage.setItem("cartItem", JSON.stringify(cartItemArr))
+
+   let cartDisplayer = document.getElementById('mainCartContainer');
+        cartItem = JSON.parse(localStorage.getItem(`${userName}cartItem`))?JSON.parse(localStorage.getItem(`${userName}cartItem`)):[];
+        let checkIndex = cartItem.some((value) =>{
+            // return value.productId == ;
+        })
+    
+   
+
+}
+function openCart(){
+    let notification = Number(localStorage.getItem('notification'))
+    notification = 1;
+    localStorage.setItem('notification', notification)
+    location.href = "./cart.html"
+
+}
+
+    </script>
+</body>
+</html>

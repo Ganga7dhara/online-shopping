@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://kit.fontawesome.com/fb6f88669f.js" crossorigin="anonymous"></script>
+
+</head>
+<style>
+    *{
+  font-family: 'Poppins', sans-serif;
+  margin:0; padding:0;
+  box-sizing: border-box;
+  outline: none; border:none;
+  text-transform: capitalize;
+  transition: all .2s linear;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.container1{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding:20px;
+  height: 400px;
+  /* background: linear-gradient(90deg, #2ecc71 60%, #27ae60 40.1%); */
+}
+
+.container1 form{
+  padding:15px;
+  width:700px;
+  background: #ccc;
+  height: 450px;
+  /* color: #fff; */
+  box-shadow: white 0px 5px 5px 10px;
+
+}
+
+.container1 form .row1{
+  display: flex;
+  flex-wrap: wrap;
+  gap:10px;
+}
+
+.container1 form .row1 .col1{
+  flex:1 1 250px;
+}
+
+.container1 form .row1 .col1 .title{
+  font-size: 20px;
+  /* color:#; */
+  padding-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.container1 form .row1 .col1 .inputBox{
+  margin:10px 0;
+}
+
+.container1 form .row1 .col1 .inputBox span{
+  margin-bottom: 10px;
+  display: block;
+}
+
+.container1 form .row1 .col1 .inputBox input{
+  width: 100%;
+  border:1px solid #ccc;
+  padding:7px 12px;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.container1 form .row1 .col1 .inputBox input:focus{
+  border:1px solid #000;
+}
+
+.container1 form .row1 .col1 .flex{
+  display: flex;
+  gap:10px;
+}
+
+.container1 form .row1 .col1 .flex .inputBox{
+  margin-top: 5px;
+}
+
+.container1 form .row1 .col1 .inputBox img{
+  height: 34px;
+  margin-top: 5px;
+  filter: drop-shadow(0 0 1px #000);
+}
+
+.container1 form .submit-btn{
+  width: 100%;
+  padding:12px;
+  font-size: 17px;
+  /* background: #27ae60; */
+  color:black;
+  margin-top: 5px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.submit-btn{
+    background-color: yellow
+    
+}
+.cod{
+    position: absolute;
+    top: 20px;
+    left: 0;
+    /* z-index: 10; */
+    /* background-color: #bbbbbb; */
+    
+}
+button{
+    cursor: pointer;
+}
+.abc{
+    cursor: pointer;
+}
+
+/* .container form .submit-btn:hover{
+  background: #2ecc71;
+} */
+    .container{
+    max-width: 1170px;
+    margin:auto;
+    height: 100px;
+    position: relative;
+  }
+  .row{
+    position: absolute;
+    display: flex;
+    width: 100%;
+    top: 0;
+    left: 0;
+    /* flex-wrap: wrap; */
+    /* justify-content: space-around; */
+  
+  }
+  ul{
+    list-style: none;
+  }
+  .footer{
+    position: relative;
+    top: 5px;
+    background-color: #24262b;
+    height: 250px;
+    overflow: hidden;
+
+      /* padding: 70px 0; */
+  }
+  .footer-col{
+     width: 25%;
+     padding: 0 15px;
+  }
+  .footer-col h4{
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-top: 15px;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+  }
+  .footer-col h4::before{
+    content: '';
+    position: absolute;
+    left:0;
+    bottom: -10px;
+    background-color: #e91e63;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+  }
+  .footer-col ul li:not(:last-child){
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a{
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 300;
+    color: #bbbbbb;
+    display: block;
+    transition: all 0.3s ease;
+  }
+  .footer-col ul li a:hover{
+    color: #ffffff;
+    padding-left: 8px;
+  }
+  .footer-col .social-links a{
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    background-color: rgba(255,255,255,0.2);
+    margin:0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: all 0.5s ease;
+  }
+  .footer-col .social-links a:hover{
+    color: #24262b;
+    background-color: #ffffff;
+  }
+  
+  /*responsive*/
+  @media(max-width: 767px){
+    .footer-col{
+      width: 50%;
+      margin-bottom: 30px;
+  }
+  }
+  @media(max-width: 574px){
+    .footer-col{
+      width: 100%;
+  }
+  }
+  .social-links img{
+    height: 80px;
+    width: 80px;
+    margin: 4px;
+  }
+  
+      
+</style> 
+<body style="overflow-x: hidden;">
+    <div class="userNavbar1">
+        <a  href="./user.html"><img class="tittle-img" src="https://th.bing.com/th?id=OIP.HEtj1U1y9BIRD11eRb2HvwHaHa&w=250&h=250&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2" alt=""></a>
+
+        <p class="welcome">Allison’s Fashion </p>
+
+
+        <!-- <a id="homeBtn" href=""><i class="fa-solid fa-house"></i></a> -->
+    
+        <!-- <div class="categories">
+           
+            <button onclick="filterMen()">Men</button>
+            <button onclick="filterWomen()">Women</button>
+        </div> -->
+        <!-- <input id="searchItems" type="search" placeholder="Search here" > -->
+       <!-- image slider frame -->
+
+       
+
+
+        <div class="cart">
+            <i onclick="openCart()" class="fa-solid fa-cart-arrow-down"></i><small class="cartNo hidden" ></small>
+        
+        <div class="profile-user">
+            <img onmouseover="displayProfile()" onmouseleave="displayProfile1()" src="https://thumbs.dreamstime.com/z/user-profile-icon-colorful-paint-abstract-background-brush-strokes-illustration-design-creative-bright-red-color-texture-fluid-162448273.jpg" alt=""> 
+            <div id="profileHider" class="profilehider hidden">
+            </div>
+        </div>
+        </div>
+    </div>
+    <!-- <button id="backToCart" onclick="backToCart1()">back to Cart</button> -->
+    <!-- <span id="totalBill1" >Total bill: <span id="totalBill2"></span> Rs</span> -->
+   <div class="mainCartContainer1">
+    <div id="mainCartContainer" >
+        <p style="color: rgba(0, 0, 0, 0.801);margin: 30px; font-size: 30px;display: inline;"><strong>Shopping Cart</strong></p>
+        <span style="margin-left: 250px; position: relative;top: 20px;">Quantity</span>
+        <span style="margin-left: 760px;">Price</span>
+        <hr >
+    </div>
+    <div class="showtoatalamount hidden">
+        <br> 
+        <small><i class="fa-solid fa-circle-check"></i> Your orders are eligible for FREE Delivery.</small> <br>
+        <span>subtotal : Rs<span id="TotalBill"></span></span> <br>
+        <button onclick="openPayment()">proceed to buy</button>
+    </div>
+   
+   </div>
+   <!-- <div class="getUseserAdress " style="display: none;">
+    <button >
+        <i class="fa-solid fa-plus"></i>
+        select delivery address
+    </button> -->
+    <!-- <div class="address-input hidden">
+        <form action="">
+            <label for="">Flat,House No., Building</label> <br>
+            <input type="text" required> <br>
+            <label for="">Area, Street, Sector</label> <br>
+            <input type="text" required> <br>
+            <label for="">Landmark</label> <br>
+            <input type="text" required> <br>
+            <label for="">Town/City</label> <br>
+            <input type="text" required>
+            <button style="border:none;background-color: yellow;color: black;">Use this address</button>
+
+        </form>
+    </div> -->
+    
+</div>
+   </div>
+
+   <div class="paymentbutton hidden">
+    
+    <button id="paymentButton" style="font-size: 30px;position: relative;right: 310px;" onclick="backToCart()" ><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="multiplePayment hidden" >
+        <h1 id="newh1" >Payment</h1>
+        <div class="suggestionPayment">
+            <div>
+                <p>suggested for you</p>
+            <input type="radio" class="credit" value="credit"> <label for="">credit / debit card</label>
+            </div>
+            <img src="./credit-card-logo-debit-1.png" alt="">
+        </div>
+        <div class="allOtherOption">
+            <p>All other options</p>
+            <input class="credit" type="radio" name="a" value="credit"> <label for="a">credit / debit card</label> <br>
+            <input class="credit" type="radio" name="a" value="cod"> <label for="a">Cash on Delivery</label>
+
+    <button id="proceedToPayment" onclick="proceedToPayment()" >continue</button>
+
+        </div>
+        <div class="orderSummary">
+            <span style="background-color: rgba(255, 255, 0, 0.226);border-radius: 10px;padding: 3px 5px;">Use this payment method</span>
+            <small>Choose a payment method to continue checking out. You will still have a chance to review and edit your order before it is final.</small>
+            <br>
+            <hr>
+          
+            <p><strong>Order Summary</strong></p>
+            <br>
+            <div class="orderSummary3">
+                <div class="orderSummary1">
+                    <small >items:</small> <br>
+                <small>Delivery:</small> <br>
+                <small>Total:</small> <br>
+                <hr>
+                <span style="color: red;">Order Total</span>
+                <hr>
+                </div>
+                <div class="orderSummary2">
+                    <span id="productTotal"></span> <br>
+                    <span>Free</span> <br>
+                    <span id="productTotal1"></span> 
+                    <hr>
+                    <span style="color: red;"  id="productTotal2"></span> <br>
+                    <hr>
+                </div>
+            </div>
+           
+        </div>
+        
+
+    </div>
+    <div class="cod" id="cod"  style="display: none;" >
+        <div class="container1" id="testdiv">
+
+            <form action="">
+        
+                <div class="row1">
+                    <span style="font-size: 25px; position: absolute; right: 50px;" onclick="closepop()" class="abc">
+                        <i  class="fa-solid fa-xmark"></i>
+                    </span>
+     
+                    
+                    <div class="col1">
+        
+                        <h3 class="title">Cash On Delivery</h3>
+        
+                        <div class="inputBox">
+                            <span>full name :</span>
+                            <input type="text" placeholder="Enter Your name"  id="fname" />
+                        </div>
+                        <div class="inputBox">
+                            <span>email :</span>
+                            <input type="email" placeholder="abc@gmail.com"  id="email" />
+                        </div>
+                        <div class="inputBox">
+                            <span>address :</span>
+                            <input type="text" placeholder="Enter your Address"  id="address">
+                            <div id="UserAddress" style="margin: 3px 0px 7px 8px; color: red;visibility: hidden;font:2px;opacity: 0.7;">Enter Product Brand</div>
+        
+                        </div>
+                        <div class="inputBox">
+                            <span>Phone No :</span>
+                            <input type="number" placeholder="enter Your number"  id="phnno" />
+                        </div>
+        
+                        <div class="flex">
+                            <div class="inputBox">
+                                <span>state :</span>
+                                <input type="text" id="userstate" placeholder="karnataka" >
+                                <div id="UserState" style="margin: 3px 0px 7px 8px; color: red;visibility: hidden;font:2px;opacity: 0.7;">Enter Product Brand</div>
+        
+                            </div>
+                            <div class="inputBox">
+                                    <span>pin code :</span>
+                                    <input type="number" id="userzipcode" placeholder="562002" >
+                                    <div id="UserZipcode" style="margin: 3px 0px 7px 8px; color: red;visibility: hidden;font:2px;opacity: 0.7;">Enter Product Brand</div>
+        
+        
+                                    <button  value="proceed to checkout" type="button"
+                                    onclick="proceed()" class="submit-btn" id="submit-btn">Confirm </button>
+                        
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="addCard hidden" >
+        <span style="position: absolute;right: 25px;
+        top: 18px;
+        font-size: 20px;cursor: pointer;" onclick="closepop2()">
+        <i class="fa-solid fa-xmark"></i>
+
+        </span>
+        
+        <span>We accept all major debit and credit cards</span> <br>
+        <img style="height:50px;width: 50px;" src="https://static.india.com/wp-content/uploads/2017/09/Bajaj-Finserv_TVC.png" alt="">
+        <img style="height:50px;width: 50px;" src="./credit-card-logo-debit-1.png" alt="">
+        <img style="height:50px;width: 50px;" src="https://th.bing.com/th/id/R.48eaeab4cb35b98326e25a71479a5d19?rik=BTpamseHj921GA&riu=http%3a%2f%2fegov.eletsonline.com%2fwp-content%2fuploads%2f2015%2f03%2fRuPay.svg_.png&ehk=cXM%2bS%2f1N%2fCAoeUqAw5wMHW8czKqh3G%2bG%2fL%2bjOvXQeyk%3d&risl=&pid=ImgRaw&r=0" alt="">
+       <!-- <span id="cardError" style="color: red; position: absolute;left: 60px;top: 10px;">Enter card details</span> -->
+        
+        <form action=""></form>
+        <div class="validity">
+
+            <input id="addCardchild1" type="tel" maxlength="16" required placeholder="Card Number" >
+
+            <span>Valid through</span> <br>
+        <input type="tel" placeholder="MM" maxlength="2" required> <input required minlength="2" type="tel" placeholder="YY">
+       </div>
+       <input id="cvv" type="tel" maxlength="3" required placeholder="CVV"> 
+       
+       <br>
+       <input style="border: 0.5px solid pink; border-radius: 10px; padding: 4px 9px; background-color: rgba(255, 255, 0, 0.559);" type="submit" onclick="paymentThroughCard()"></input>
+
+        </form>
+
+    </div>
+    
+    
+   </div>
+
+   <!-- footer section  -->
+
+   <footer class="footer">
+    <div class="container">
+     <div class="row">
+       <div class="footer-col">
+         <h4>company</h4>
+         <ul>
+           <li><a href="#">about us</a></li>
+           <li><a href="#">our services</a></li>
+           <li><a href="#">privacy policy</a></li>
+           <li><a href="#">affiliate program</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>get help</h4>
+         <ul>
+           <li><a href="#">FAQ</a></li>
+           <li><a href="#">shipping</a></li>
+           <li><a href="#">returns</a></li>
+           <li><a href="#">order status</a></li>
+           <li><a href="#">payment options</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>online shop</h4>
+         <ul>
+           <li><a href="#">watch</a></li>
+           <li><a href="#">bag</a></li>
+           <li><a href="#">shoes</a></li>
+           <li><a href="#">dress</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>follow us</h4>
+         <div class="social-links">
+           <a href="#"><i class="fab fa-facebook-f"></i></a>
+           <a href="#"><i class="fab fa-twitter"></i></a>
+           <a href="#"><i class="fab fa-instagram"></i></a>
+           <a href="#"><i class="fab fa-linkedin-in"></i></a>
+         </div>
+       </div>
+       <div class="footer-col">
+        <h4>Achievements</h4>
+        <div class="social-links">
+        <img src="https://w7.pngwing.com/pngs/863/571/png-transparent-stevie-awards-business-silver-medal-nu-skin-enterprises-trophy-honor-label-medal-logo.png" alt="">
+        <img src="https://th.bing.com/th/id/OIP.LBF4uDULV7OP_Cwb3DX7QgHaHa?w=183&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7" alt="">
+        </div>
+      </div>
+     </div>
+    </div>
+ </footer>
+
+   <!--  -->
+   <!-- <div class="overlay">
+
+   </div> -->
+   <script>
+     var bill = 0;
+    function displayCartContainer(){
+      document.querySelector('.showtoatalamount').classList.remove('hidden');
+
+        let cartDisplayer = document.getElementById('mainCartContainer');
+        let userName  = localStorage.getItem('userName');
+        cartItem = JSON.parse(localStorage.getItem(`${userName}cartItem`))?JSON.parse(localStorage.getItem(`${userName}cartItem`)):[];  
+        cartItem.forEach((element, index) => {
+            var user=localStorage.getItem("userName")
+          var qty=localStorage.getItem(`${user}${element.productId}Qty`)?localStorage.getItem(`${user}${element.productId}Qty`):1;
+
+            let html=`
+           
+                <div id="cartItemContainer" class='cartItemContainer'>
+                <div style="display:flex">
+                    <img  src="${element.productImg}" alt=""> 
+                    <div style="margin-left:30px">
+                        <p style="display:inline"><b>${element.productName}</b></p> <br>
+                    <small style="color:green">in stock </span> <br>
+                    <small style="color:green">Eligible for free shipping </span>
+
+                        </div>
+                    
+                </div>
+                
+                <div style="margin-left:235px">
+                    
+                <i onclick="deCount(${element.productPrice}, ${index}, ${element.productId})" style="font-size:20px" class="fa-solid fa-minus"></i>
+                    <input type='number' value=${qty} style="width:50px; text-align:center;" class = "doChootiya">
+                    <i onclick="incCount(${element.productPrice}, ${index}, ${element.productId})" style="font-size:20px;" class="fa-solid fa-plus"></i>
+                    <span id="totalBill" > </span>
+                    
+                </div>
+                <div style="margin-left:450px;position :relative; bottom:23px" >
+                    <span style= " font-size:20px;"> Rs <strong>${element.productPrice} </strong> </span>
+                </div>
+              <div style="float:right;font-size:30px;
+                position:relative;bottom:48px;left:40px">  <i onclick="removeItemsfomCart(${index})"  class="fa-solid fa-xmark"></i>
+                
+                </div>
+                
+            </div>
+            
+
+            `
+      
+            
+            cartDisplayer.innerHTML += html;
+            
+        });
+    }
+    displayCartContainer();
+                            //  calculate total bill
+                        
+     function totalAmt() {   
+        // event.preventDefault(); 
+        var user=localStorage.getItem("userName")
+        const cartList = JSON.parse(localStorage.getItem(`${user}cartItem`))
+          ? JSON.parse(localStorage.getItem(`${user}cartItem`))
+          : [];
+        // console.log(cartList);
+        var bill=localStorage.getItem(`${user}TotalBill`)
+
+        // console.log(bill);
+       
+        var total = 0;
+        // debugger
+        console.log(this.TotalBill);
+        localStorage.setItem(`${user}TotalBill`,total)
+        cartList.forEach((item) => {
+          var qty=localStorage.getItem(`${user}${item.iproductId}Qty`)?localStorage.getItem(`${user}${item.productId}Qty`):1;
+          // console.log(qty);
+          
+          total = (parseInt(total) + (parseInt(item.productPrice)*qty));
+          console.log(total);
+
+          document.getElementById("TotalBill").innerHTML = total;
+          this.TotalBill = total;
+          localStorage.setItem(`${user}TotalBill`,total)
+
+          // console.log(this.TotalBill);
+          // console.log(total);
+
+        });
+      }
+      totalAmt();
+                                
+                                // calculate icrease quantity total amount
+    // Cart count increment
+    function incCount(productPrice, index, productId){
+        // debugger
+        // console.log(this.TotalBill);
+        // debugger
+        // totalAmt();
+        // console.log(productId);
+        var user=localStorage.getItem("userName");
+        // console.log(Itemcount,ind);
+        var len = document.getElementsByClassName("doChootiya").length - 1;
+        var inpVal = document.getElementsByClassName("doChootiya");
+        var myarr=new Array();
+
+        var incCountVal = 0;
+        var getVal = 0;
+
+        var qty=localStorage.getItem(`${user}${productId}Qty`)?localStorage.getItem(`${user}${productId}Qty`):1
+        console.log(qty);
+        for (var i = 0; i <= len; i++) {
+          if (i == index) {
+            getVal = parseInt(inpVal[i].value);
+            incCountVal = getVal + 1;
+            inpVal[i].value = incCountVal;
+
+            
+            
+            this.TotalBill = this.TotalBill + productPrice;
+            document.getElementById("TotalBill").innerHTML = this.TotalBill;
+            localStorage.setItem(`${user}${productId}Qty`,incCountVal)
+            localStorage.setItem(`${user}TotalBill`, this.TotalBill);
+          }
+        }
+      };
+      
+                              // calculate decrease quantity amount
+    function deCount(productPrice, index, productId){ 
+        var user=localStorage.getItem("userName");
+        var len = document.getElementsByClassName("doChootiya").length - 1;
+        var inpVal = document.getElementsByClassName("doChootiya");
+
+        var decCountVal = 0;
+        var getVal1 = 0;
+        var qty=localStorage.getItem(`${user}${productId}Qty`)?localStorage.getItem(`${user}${productId}Qty`):1
+
+        for (var i = 0; i <= len; i++) {
+          if (i == index) {
+            getVal1 = parseInt(inpVal[i].value);
+            decCountVal = getVal1 - 1;
+            inpVal[i].value = decCountVal;
+
+            if (decCountVal < 1) {
+              alert("Minmum Quantity should be 1");
+              decCountVal = 1;
+              inpVal[i].value = decCountVal;
+              // document.getElementById('TotalBill').innerHTML = "Total Bill :"+this.TotalBill
+              // console.log(this.TotalBill);
+              return false;
+            } else {
+              this.TotalBill = this.TotalBill - productPrice;
+              document.getElementById("TotalBill").innerHTML = this.TotalBill;
+              localStorage.setItem(`${user}${productId}Qty`,decCountVal)
+              localStorage.setItem(`${user}TotalBill`, this.TotalBill);
+            }
+          }
+        }
+      }
+
+    function openPayment(){
+        debugger
+        document.querySelector('.multiplePayment').classList.remove('hidden');
+        document.getElementById('mainCartContainer').style.display = 'none';
+       document.querySelector('.showtoatalamount').classList.add('hidden');
+      //  document.querySelector('.getUseserAdress').classList.add('hidden');
+    let user = localStorage.getItem('userName');
+       document.querySelector(".paymentbutton").classList.remove('hidden');
+       let totalbill = localStorage.getItem(`${user}TotalBill`);
+       document.querySelector('.footer').style.top = '100px';
+       console.log(totalbill);
+       document.querySelector('#productTotal').innerHTML = totalbill;
+       document.querySelector('#productTotal1').innerHTML = totalbill;
+       document.querySelector('#productTotal2').innerHTML = totalbill;
+
+    //    document.getElementById('productTotal').innerHTML = totalbill;
+
+
+
+        // document.getElementsByClassName('mainCartContainer1').style.display = 
+        // document.getElementById('paymentButton').style.display = 'none'
+        // document.getElementById('proceedToPayment').style.display = 'inline-block';
+    }
+    // document.querySelector(".paymentbutton").classList.remove('hidden');
+
+    function backToCart(){
+        document.querySelector('.multiplePayment').classList.add('hidden');
+        document.getElementById('mainCartContainer').style.display = 'block';
+        document.getElementById('paymentButton').classList.add('hidden');
+        // document.getElementById('proceedToPayment').style.display = 'none';
+      //  document.querySelector('.getUseserAdress').classList.remove('hidden');
+       document.querySelector('.showtoatalamount').classList.remove('hidden');
+       
+
+        // location.reload();
+    }
+    function proceedToPayment(){
+      debugger
+        // let result1 = document.getElementById('credit').value;
+        // let result2 = document.getElementById('Cod').value;
+        // if(result1){
+            
+            alert('hii')
+      //  document.querySelector('.getUseserAdress').classList.remove('hidden');
+    // document.querySelector('.footer').style.top = "500px";
+          
+            let checkedcre = document.querySelectorAll('.credit');
+        
+        var useroption ='';
+            for(let i = 0; i < checkedcre.length; i++){
+                if(checkedcre[i].checked){
+                    console.log(checkedcre[i].value);
+                    useroption = checkedcre[i].value;
+                }
+            }
+            if(useroption == 'credit'){
+                // document.querySelector('.multiplePayment').classList.add('hidden');
+        document.querySelector('.addCard').classList.remove('hidden');
+            } else if(useroption == 'cod'){
+                // alert('cash on delivery is not available for this item')
+                document.getElementById("cod").style.display='block'
+                document.getElementById("proceedToPayment").style.display='none'
+                
+            } else{
+                alert('please select payment option')
+            }
+            // document.getElementById('amountToBepaid').innerHTML = bill;
+
+
+        // } else if(result2){
+
+        // }
+    }
+   
+    function removeItemsfomCart(index){
+        let userName = localStorage.getItem('userName')
+        productInfoArr = JSON.parse(localStorage.getItem(`${userName}cartItem`))?JSON.parse(localStorage.getItem(`${userName}cartItem`)):[];
+      
+        var deletedData=productInfoArr.filter((item,ind)=>{
+        return ind!= index
+    })
+   
+    var data=JSON.stringify(deletedData)
+
+    localStorage.setItem(`${userName}cartItem`,data)
+
+    window.location.reload()
+}
+    function paymentThroughCard(){
+        debugger
+        // document.querySelector('.multiplePayment').classList.add('hidden');
+       let inputvalue = document.getElementById('addCardchild1');
+       console.log(inputvalue.value);
+       
+        if(inputvalue.value == ""){
+            alert('enter the card no')
+        } else{
+            location.href = "./invoice.html"
+        }
+        
+        
+    }
+    function closepop(){
+        // alert("working")
+        document.getElementById("cod").style.display='none'
+        document.getElementById("proceedToPayment").style.display='block'
+
+    }
+    function closepop2(){
+        document.querySelector('.addCard').classList.add('hidden');
+    }
+    // <i onclick="increasevalue(${element.productId},${index}) " class="fa-solid fa-plus"></i>
+    // <i  onclick="decreasevalue(${element.productId},${index})" class="fa-solid fa-minus"></i>
+   </script>
+   <script>
+
+    document.getElementById('fname').value = localStorage.getItem("userName")
+    document.getElementById('email').value = localStorage.getItem("userEmail")
+    document.getElementById("phnno").value = localStorage.getItem("userphoneNo")
+    
+      function proceed(){
+      debugger
+        var address=document.getElementById("address")
+        var state=document.getElementById("userstate")
+        var zipcode=document.getElementById("userzipcode")
+    
+    
+        var addressErr=document.getElementById("UserAddress")
+        var stateErr=document.getElementById("UserState")
+        var zipcodeErr=document.getElementById("UserZipcode")
+    
+    
+        if(address.value==''){
+            address.style.border="2px solid red"
+            addressErr.style.visibility="visible"
+            addressErr.innerHTML="Enter Your Address"
+        }else if(state.value==""){
+            address.style.border="2px solid black"
+            addressErr.style.visibility="hidden"
+            state.style.border="2px solid red"
+            stateErr.style.visibility="visible"
+            stateErr.innerHTML="Enter State Name"
+        }else if(zipcode.value==''){
+            address.style.border="2px solid black"
+            addressErr.style.visibility="hidden"
+            state.style.border="2px solid black"
+            stateErr.style.visibility="hidden"
+            zipcode.style.border="2px solid red"
+            zipcodeErr.style.visibility="visible"
+            zipcodeErr.innerHTML="Enter Pin code"
+    
+        }else if(zipcode.value.length>6 || zipcode.value.length<6){
+            address.style.border="2px solid black"
+            addressErr.style.visibility="hidden"
+            state.style.border="2px solid black"
+            stateErr.style.visibility="hidden"
+            zipcode.style.border="2px solid red"
+            zipcodeErr.style.visibility="visible"
+            zipcodeErr.innerHTML="Pin code must be 6 digits"
+        }else{
+        alert("Ordered Booked Successfully!!!")
+        window.location.href='./invoice.html'
+       
+           
+        }
+        // alert("Ordered Booked Successfully!!!")
+    
+        // document.writeln("<a href='./user.html'></a>")
+       
+    }
+    
+    
+    
+    </script>
+</body>
+</html>

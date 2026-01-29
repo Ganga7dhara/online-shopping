@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online shopping</title>
+    <link rel="icon" href="./onlineshopping.png">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://kit.fontawesome.com/fb6f88669f.js" crossorigin="anonymous"></script>
+    <style>
+      .container{
+  max-width: 1170px;
+  margin:auto;
+  height: 250px;
+  position: relative;
+}
+.row{
+  position: absolute;
+  display: flex;
+  width: 100%;
+  /* flex-wrap: wrap; */
+  /* justify-content: space-around; */
+
+}
+ul{
+  list-style: none;
+}
+.footer{
+  position: relative;
+  top: 535px;
+  background-color: #24262b;
+    /* padding: 70px 0; */
+}
+.footer-col{
+   width: 25%;
+   padding: 0 15px;
+}
+.footer-col h4{
+  font-size: 18px;
+  color: #ffffff;
+  text-transform: capitalize;
+  margin-top: 15px;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+.footer-col h4::before{
+  content: '';
+  position: absolute;
+  left:0;
+  bottom: -10px;
+  background-color: #e91e63;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+.footer-col ul li:not(:last-child){
+  margin-bottom: 10px;
+}
+.footer-col ul li a{
+  font-size: 16px;
+  text-transform: capitalize;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 300;
+  color: #bbbbbb;
+  display: block;
+  transition: all 0.3s ease;
+}
+.footer-col ul li a:hover{
+  color: #ffffff;
+  padding-left: 8px;
+}
+.footer-col .social-links a{
+  display: inline-block;
+  height: 40px;
+  width: 40px;
+  background-color: rgba(255,255,255,0.2);
+  margin:0 10px 10px 0;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  transition: all 0.5s ease;
+}
+.footer-col .social-links a:hover{
+  color: #24262b;
+  background-color: #ffffff;
+}
+
+/*responsive*/
+@media(max-width: 767px){
+  .footer-col{
+    width: 50%;
+    margin-bottom: 30px;
+}
+}
+@media(max-width: 574px){
+  .footer-col{
+    width: 100%;
+}
+}
+.social-links img{
+  height: 100px;
+  width: 100px;
+}
+
+    </style>
+</head>
+<body id="indexBg">
+  <div class="profile">
+    <div class="leftSide">
+    
+     <a href=""><img src="https://th.bing.com/th?id=OIP.HEtj1U1y9BIRD11eRb2HvwHaHa&w=250&h=250&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2" alt=""></a>
+   
+     <p class="welcome">Allison’s Fashion </p>
+    </div>
+    <div class="rightSide">
+     
+     <img id="hoverprofile" onmouseover="displayadminPro()"   src="https://thumbs.dreamstime.com/z/user-profile-icon-colorful-paint-abstract-background-brush-strokes-illustration-design-creative-bright-red-color-texture-fluid-162448273.jpg" alt="">
+     <!-- <p> Admin</p>
+     <div class="adminprofile hidden" >
+     <span>Name: Admin</span> <br>
+     <span>PhoneNumber: 7022588769</span> <br>
+     <span>email: admin@gmail.com</span>
+     </div> -->
+     </div>
+     
+ </div>
+   <div class="mainContainer">
+    <!-- <div class="tittle-container" style="position: relative; top: 270px; left: 350px; background-color:#bbbbbb;display: inline-block;
+    padding: 15px;">
+      <h1>Allison’s Fashion </h1>
+      <p>Its in with the new with the best of fall collection --- <br>
+      gear up for the monumental impact.</p>
+    </div> -->
+
+    <div  class="login-container">
+      <p class="welcome">Log in</p>
+      
+      <form class="login">
+        <input
+          type="text"
+          placeholder="Phone Number"
+          class="login__input login__input--user"
+        />
+        <br>
+        <span style="display: block;color: red; visibility: hidden;" id="displayerror">hiiii</span>
+        <!-- In practice, use type="password" -->
+        <input
+          type="password"
+          placeholder="Password"
+          maxlength="10"
+          class="login__input login__input--pin"
+        />
+        <br>
+        <P onclick="validateInfo()" class="login__btn">submit</P>
+      </form>
+      <div class="goToSignup" >
+        <button onclick="goTosignup()">Create an account.</button>
+      </div>
+    </div>
+
+
+    
+    <div class="signUpcontainer signUpcontainer-proxy">
+      
+      <!-- <p onclick="backToLogin()">hiiii</p> -->
+      <i onclick="backToLogin()" id="close" class="fa-solid fa-xmark"></i>
+    
+        <form action="">
+            <h2>Create account</h2>
+            <div class="signUp">
+             
+                <input class="signUPInput" id="userName" type="text" placeholder="Enter Name"> 
+                <br> <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden;" id="Error0"> user Name cannot be empty</span> <br> 
+                <input class="signUPInput" id="PhoneNumber" type="tel" placeholder="PhoneNumber">
+                <br> <span style="margin-left: 5px; color: red; font-size: 15px; letter-spacing: 1px;visibility: hidden; " id="Error1"> phone number cannot be empty</span>  <br> 
+                <label  for="" class="gender" >Select Gender</label> 
+                <input type="radio" name="gender" class="gender" value="male" > <span>Male</span> 
+                <input type="radio" name="gender" class="gender" value="female">
+                 <span >Female</span> <br>
+                  <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden;" id="Error2">Select gender</span> <br> 
+                <!-- <input class="signUPInput" id="userAge" type="tel" placeholder="Enter Age"> -->
+                <!-- <br>  <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden; " id="Error3">user age cannot be empty</span>  <br> <br> -->
+                <input class="signUPInput" id="userEmail" type="email" placeholder="Enter your email"> <br> 
+                <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden; " id="Error3">email cannot be empty</span><br> 
+                <input class="signUPInput" id="userPassword" type="password" placeholder="Enter password" minlength="10" > <br> <br> 
+                <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden; " id="Error4">password cannot be empty</span><br> 
+
+                <input class="signUPInput" id="userConfirmPassword" type="password" placeholder="confirm password" minlength="10"> <br> <br>
+                <span style="margin-left: 20px; color: red; font-size: 15px; letter-spacing: 1px; visibility: hidden;" id="Error5">confirm password cannot be empty</span> <br> <br>
+                <button  id="userBtn" onclick="submitInfo()" >Create account</button>
+                <button id="userClear" type="reset">Clear</button>
+
+
+
+            </div>
+        </form>
+    </div>
+   </div>
+
+   <footer class="footer">
+    <div class="container">
+     <div class="row">
+       <div class="footer-col">
+         <h4>company</h4>
+         <ul>
+           <li><a href="#">about us</a></li>
+           <li><a href="#">our services</a></li>
+           <li><a href="#">privacy policy</a></li>
+           <li><a href="#">affiliate program</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>get help</h4>
+         <ul>
+           <li><a href="#">FAQ</a></li>
+           <li><a href="#">shipping</a></li>
+           <li><a href="#">returns</a></li>
+           <li><a href="#">order status</a></li>
+           <li><a href="#">payment options</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>online shop</h4>
+         <ul>
+           <li><a href="#">watch</a></li>
+           <li><a href="#">bag</a></li>
+           <li><a href="#">shoes</a></li>
+           <li><a href="#">dress</a></li>
+         </ul>
+       </div>
+       <div class="footer-col">
+         <h4>follow us</h4>
+         <div class="social-links">
+           <a href="#"><i class="fab fa-facebook-f"></i></a>
+           <a href="#"><i class="fab fa-twitter"></i></a>
+           <a href="#"><i class="fab fa-instagram"></i></a>
+           <a href="#"><i class="fab fa-linkedin-in"></i></a>
+         </div>
+       </div>
+       <div class="footer-col">
+        <h4>follow us</h4>
+        <div class="social-links">
+        <img src="https://w7.pngwing.com/pngs/863/571/png-transparent-stevie-awards-business-silver-medal-nu-skin-enterprises-trophy-honor-label-medal-logo.png" alt="">
+        </div>
+      </div>
+     </div>
+    </div>
+ </footer>
+
+
+<!-- <script src="./script.js"></script> -->
+<script>
+  let userName = document.querySelector('#userName');
+  let userNameNotify = document.getElementById('Error0');
+  let userNameRegex = /^[A-Za-z]{3,25}$/;
+
+let PhoneNumber = document.querySelector('#PhoneNumber');
+let PhoneNumberNotify = document.getElementById('Error1')
+var UserPhoneRegex = /^[6-9][0-9]{9}$/
+
+let gender = document.getElementsByName('gender');
+let genderNotify = document.getElementById('Error2')
+
+// let userAge = document.querySelector('#userAge');
+// let userAgeNotify = document.getElementById('Error3')
+
+let userPassword = document.querySelector('#userPassword');
+let userPasswordNotify = document.getElementById('Error4');
+ var UserPassRegex = /^(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]{7,15}$/;
+
+let userConfirmPassword = document.getElementById('userConfirmPassword');
+let userConfirmPasswordNotify = document.getElementById('Error5');
+
+
+let userEmail = document.querySelector('#userEmail');
+let userEmailnotify = document.getElementById('Error3');
+var UserMailRegex = /^[a-z0-9]+@[a-z]+\.[a-z]{2,3}$/
+// let checkAll = document.querySelectorAll('.signUPInput');
+// console.log(checkAll);
+
+
+//  Admin info
+
+let admin = {
+    PhoneNumber : 7022588769,
+    password : 123,
+    name: "admin",
+    email:"admin@gmail.com",
+}
+
+ 
+ function goTosignup(){
+    document.querySelector('.login-container').style.display = 'none';
+    document.querySelector('.signUpcontainer').classList.remove('signUpcontainer-proxy')
+    document.querySelector('.footer').style.top = "35px";
+    
+};
+function backToLogin(){
+    document.querySelector('.login-container').style.display = 'block';
+    document.querySelector('.signUpcontainer').classList.add('signUpcontainer-proxy')
+    document.querySelector('.footer').style.top = "535px";
+
+    
+}
+
+// sign Up storing
+
+
+
+function submitInfo(){
+  debugger
+ event.preventDefault();
+ var UserGend = ''
+ for(var i=0;i<gender.length;i++){
+   if(gender[i].checked){
+     // console.log(gen[i].value);
+     UserGend=gender[i].value
+    }
+  }
+  var signUpArr = [];
+    signUpArr=JSON.parse(localStorage.getItem("userInfo"))?JSON.parse(localStorage.getItem("userInfo")):[]
+
+
+  //  let checkMultiUsername = signUpArr.some((value) =>{
+  //   return value.userName == userName.value;
+  //  })
+  //  let checkMultiuserPassword = signUpArr.some((value) =>{
+  //   return value.userPassword == userPassword.value;
+  //  })
+  //  let checkMultiEmail = function(){
+  //   let checkMultipleEmail = signUpArr.some((value) =>{
+  //   return value.userEmail == userEmail.value;
+  // })
+  console.log(userName);
+  console.log(PhoneNumber);
+  console.log(UserGend);
+     if (userName.value == "" && PhoneNumber.value =="" && UserGend == "" && userPassword.value == "" && userConfirmPassword.value ==""){
+      userNameNotify.style.visibility = 'visible';
+      PhoneNumberNotify.style.visibility = 'visible';
+      genderNotify.style.visibility = 'visible';
+      userEmailnotify.style.visibility = 'visible';
+      userPasswordNotify.style.visibility = 'visible';
+      userConfirmPasswordNotify.style.visibility = 'visible';
+
+
+      userName.style.border = '1px solid red';
+      PhoneNumber.style.border = '1px solid red';
+      userEmail.style.border = '1px solid red';
+      userPassword.style.border = '1px solid red';
+      userConfirmPassword.style.border = '1px solid red';
+
+    } 
+
+   
+      
+   else if(userName.value == ""){
+      userNameNotify.style.visibility = 'visible';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid red';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+
+    else if(!userNameRegex.test(userName.value)){
+      userNameNotify.style.visibility = 'visible';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+
+      userName.style.border = '1px solid red';
+      userNameNotify.innerHTML = 'enter valid name';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+
+    else if(PhoneNumber.value == ""){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'visible';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid red';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+
+    else if(!UserPhoneRegex.test(PhoneNumber.value)){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'visible';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid red';
+      PhoneNumberNotify.innerHTML = 'Phone number must start with 6/7/8/9';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+    else if(UserGend == ""){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'visible';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+    else if(userEmail.value == ""){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'visible';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid red';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+    else if(!UserMailRegex.test(userEmail.value)){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'visible';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid red';
+      userEmailnotify.innerHTML = 'Enter valid email adress'
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+    else if(userPassword.value == ""){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'visible';
+      userConfirmPasswordNotify.style.visibility = 'hidden';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid red';
+      userConfirmPassword.style.border = '1px solid black';
+    }
+    else if(userConfirmPassword == ""){
+      userNameNotify.style.visibility = 'hidden';
+      PhoneNumberNotify.style.visibility = 'hidden';
+      genderNotify.style.visibility = 'hidden';
+      userEmailnotify.style.visibility = 'hidden';
+      userPasswordNotify.style.visibility = 'hidden';
+      userConfirmPasswordNotify.style.visibility = 'visible';
+
+      userName.style.border = '1px solid black';
+      PhoneNumber.style.border = '1px solid black';
+      userEmail.style.border = '1px solid black';
+      userPassword.style.border = '1px solid black';
+      userConfirmPassword.style.border = '1px solid red';
+      
+    }
+
+    
+    else {
+        signUpArr.push({
+            "userName": userName.value,
+            "PhoneNumber": PhoneNumber.value,
+            "UserGend": UserGend,
+            // "userAge": userAge.value,
+            "userPassword": userPassword.value,
+            "userEmail":userEmail.value 
+        })
+        localStorage.setItem("userInfo", JSON.stringify(signUpArr));
+        alert('account created successful')
+        location.reload();
+    }
+
+
+}
+
+
+//  login validation
+
+let logInPhoneNo = document.querySelector('.login__input--user');
+let logInPassword = document.querySelector('.login__input--pin');
+
+function validateInfo(){
+
+signUpArr=JSON.parse(localStorage.getItem("userInfo"))?JSON.parse(localStorage.getItem("userInfo")):[];
+let checkItemsphoneNo = signUpArr.some((val) =>{ return val.PhoneNumber == logInPhoneNo.value })
+let checkItemsPassword = signUpArr.some((val) => { return val.userPassword == logInPassword.value})
+signUpArr.forEach((element, index) => {
+         if (element.PhoneNumber == logInPhoneNo.value ){
+                localStorage.setItem('userName', element.userName);
+                localStorage.setItem('userEmail', element.userEmail);
+                localStorage.setItem('userphoneNo', element.PhoneNumber)
+                // localStorage.setItem('productId', element.productId);
+         }
+           
+        });
+     if(logInPhoneNo.value == "" || logInPassword.value == ""){
+        // alert('Please fill the required info');   
+        document.getElementById('displayerror').innerHTML = `please fill all the inputs` ;
+        document.getElementById('displayerror').style.visibility = 'visible' ;
+
+    } else if(logInPhoneNo.value == admin.PhoneNumber && logInPassword.value == admin.password){
+        location.href = "./admin.html";
+    } else if(checkItemsphoneNo || checkItemsPassword){
+        alert(`welcome ${localStorage.getItem("userName")}`)
+        location.href = "./user.html";
+        
+    } else if(!checkItemsphoneNo && !checkItemsPassword){
+        // alert('cannot find your details please signin to');
+        document.getElementById('displayerror').innerHTML = `create an account to log in `;
+        document.getElementById('displayerror').style.visibility = 'visible' ;
+
+
+    }
+  
+     } 
+        
+
+</script>
+
+
+
+</body>
+</html>

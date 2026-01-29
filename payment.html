@@ -1,0 +1,65 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="paymentbutton">
+        <button id="paymentButton"  >click to continue</button>
+        <div class="multiplePayment " >
+            <h1 id="newh1" >Payment</h1>
+            <div class="suggestionPayment">
+                <div>
+                    <p>suggested for you</p>
+                <input type="radio" class="credit" value="credit"> <label for="">credit / debit card</label>
+                </div>
+                <img src="./credit-card-logo-debit-1.png" alt="">
+            </div>
+            <div class="allOtherOption">
+                <p>All other options</p>
+                <input class="credit" type="radio" name="a" value="credit"> <label for="a">credit / debit card</label> <br>
+                <input class="credit" type="radio" name="a" value="cod"> <label for="a">Cash on Delivery</label>
+    
+        <button id="proceedToPayment" onclick="proceedToPayment()" >continue</button>
+    
+            </div>
+            
+    
+        </div>
+        <div class="addCard hidden" >
+            <h1>Card Details</h1>
+            <input id="addCardchild1" type="tel" maxlength="16" required placeholder="Card Number" >
+           <div class="validity">
+            <span>Valid through</span> <br>
+            <input type="tel" placeholder="MM" maxlength="2" required> <input required minlength="2" type="tel" placeholder="YY">
+           </div>
+           <input id="cvv" type="tel" maxlength="3" required placeholder="CVV">
+           <button  onclick="paymentThroughCard()">Pay: <span id="amountToBepaid"></span></button>
+        </div>
+        
+        
+       </div>
+       <div class="displayPayment">
+
+       </div>
+       <script>
+        function displayPaymentOptions(){
+            let totalBill = localStorage.getItem('TotalBill');
+            let container = document.getElementsByClassName('displayPayment');
+            let html = `
+            div class="showtoatalamount">
+        <br> 
+        <small><i class="fa-solid fa-circle-check"></i> Your orders are eligible for FREE Delivery.</small> <br>
+        <span>subtotal : Rs<span id="TotalBill">${totalBill}</span></span> <br>
+        <button onclick="openPayment()">proceed to buy</button>
+    </div>
+            `
+        container.innerHtml = 
+        }
+       </script>
+</body>
+</html> -->
